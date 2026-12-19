@@ -1,4 +1,4 @@
-// Mobile nav, interactive menu tabs, scroll reveal, and custom cake inquiry helper
+// Mobile navigation, cake gallery filters, scroll reveal, and inquiry form
 
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
@@ -17,26 +17,29 @@ if (mobileToggle && navLinks) {
   });
 }
 
-// Menu Category Tabs
-const menuTabs = document.querySelectorAll('.menu-tab');
-const menuPanels = document.querySelectorAll('.menu-panel');
+// Filterable Cake Gallery (cakes.html)
+const filterButtons = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
 
-menuTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    const target = tab.getAttribute('data-tab');
+if (filterButtons.length > 0 && galleryItems.length > 0) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-filter');
 
-    menuTabs.forEach((btn) => {
-      btn.classList.remove('is-active');
-      btn.setAttribute('aria-selected', 'false');
+      filterButtons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      galleryItems.forEach((item) => {
+        const itemCategory = item.getAttribute('data-category');
+        if (category === 'all' || itemCategory === category) {
+          item.classList.remove('is-hidden');
+        } else {
+          item.classList.add('is-hidden');
+        }
+      });
     });
-    menuPanels.forEach((panel) => panel.classList.remove('is-active'));
-
-    tab.classList.add('is-active');
-    tab.setAttribute('aria-selected', 'true');
-    const activePanel = document.getElementById(`tab-${target}`);
-    if (activePanel) activePanel.classList.add('is-active');
   });
-});
+}
 
 // Scroll Reveal
 const revealElements = document.querySelectorAll('.reveal');
@@ -58,7 +61,7 @@ if ('IntersectionObserver' in window && revealElements.length > 0) {
   revealElements.forEach((el) => el.classList.add('is-visible'));
 }
 
-// Cake & Bakery Inquiry Form
+// Cake & Bakery Inquiry Form (contact.html)
 const orderForm = document.getElementById('orderForm');
 const formStatus = document.getElementById('formStatus');
 
@@ -67,11 +70,12 @@ if (orderForm && formStatus) {
     event.preventDefault();
     const name = document.getElementById('customerName')?.value?.trim() || '';
     const occasion = document.getElementById('occasionType')?.value || 'Custom Cake';
+    const eventDate = document.getElementById('eventDate')?.value?.trim() || 'Flexible';
     const notes = document.getElementById('orderNotes')?.value?.trim() || '';
 
-    const subject = encodeURIComponent(`${occasion} Inquiry - ${name}`);
+    const subject = encodeURIComponent(`${occasion} Inquiry (${eventDate}) - ${name}`);
     const body = encodeURIComponent(
-      `Hello The Hungry Heifer Bakery,\n\nName: ${name}\nOccasion / Request Type: ${occasion}\n\nDetails:\n${notes}\n`
+      `Hello The Hungry Heifer Bakery,\n\nName: ${name}\nOccasion: ${occasion}\nEvent / Pickup Date: ${eventDate}\n\nDetails:\n${notes}\n`
     );
 
     formStatus.textContent = 'Opening email draft to thehungryheiferbakery@gmail.com...';

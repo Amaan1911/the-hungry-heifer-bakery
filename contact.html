@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit &amp; Order | The Hungry Heifer Bakery — Cushing, OK</title>
+  <meta
+    name="description"
+    content="Visit The Hungry Heifer Bakery at 101 E Broadway St, Cushing, OK 74023. Open Mon–Fri 6 AM–6 PM, Sat 8 AM–6 PM. Call (918) 223-9163 or submit a custom cake inquiry."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/heifer-logo.png" alt="The Hungry Heifer Bakery Mascot Logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">The Hungry Heifer</span>
+          <span class="brand-sub">Downtown Cushing, OK</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="cakes.html">Custom Cakes</a></li>
+        <li><a href="contact.html" class="is-current">Visit &amp; Order</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:9182239163" class="nav-phone">(918) 223-9163</a>
+        <a href="#order" class="btn btn-primary">Order a Cake</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Downtown Cushing, Oklahoma</span>
+        <h1>Visit &amp; Custom Orders</h1>
+        <p>
+          Stop by 101 E Broadway St for breakfast and coffee, or send us your custom cake details below.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <!-- Hours, Contact & Map -->
+        <div class="card" style="padding: 2.25rem;">
+          <span class="eyebrow">Storefront Details</span>
+          <h2 style="font-size: 2rem; margin-top: 0.5rem;">Hours &amp; Location</h2>
+
+          <div class="hours-table">
+            <div class="hours-row">
+              <strong>Address</strong>
+              <span>101 E Broadway St, Cushing, OK 74023</span>
+            </div>
+            <div class="hours-row">
+              <strong>Monday – Friday</strong>
+              <span>6:00 AM – 6:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <strong>Saturday</strong>
+              <span>8:00 AM – 6:00 PM</span>
+            </div>
+            <div class="hours-row">
+              <strong>Sunday</strong>
+              <span>Closed</span>
+            </div>
+            <div class="hours-row">
+              <strong>Phone</strong>
+              <a href="tel:9182239163">(918) 223-9163</a>
+            </div>
+            <div class="hours-row">
+              <strong>Email</strong>
+              <a href="mailto:thehungryheiferbakery@gmail.com">thehungryheiferbakery@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="hero-cta-group" style="margin-bottom: 0;">
+            <a
+              href="https://maps.google.com/?q=101+E+Broadway+St,+Cushing,+OK+74023"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Open in Google Maps
+            </a>
+            <a
+              href="https://www.facebook.com/TheHungryHeiferBakery"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Facebook
+            </a>
+            <a
+              href="https://www.instagram.com/thehungryheiferbakery/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Instagram
+            </a>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Map to The Hungry Heifer Bakery in Cushing, OK"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=101+E+Broadway+St,+Cushing,+OK+74023&output=embed"
+          ></iframe>
+        </div>
+
+        <!-- Custom Cake Inquiry Form -->
+        <div class="card" id="order" style="padding: 2.25rem;">
+          <span class="eyebrow">Speak With Georgia Waymire</span>
+          <h2 style="font-size: 2rem; margin-top: 0.5rem;">Request a Custom Cake</h2>
+          <p style="color: var(--ink-secondary); margin: 0.5rem 0 0;">
+            Share your event date, guest count, and design inspiration. We’ll follow up to confirm flavors and availability.
+          </p>
+
+          <form class="order-form" id="orderForm">
+            <div class="form-field">
+              <label for="customerName">Your Name</label>
+              <input type="text" id="customerName" name="customerName" placeholder="e.g. Taylor Brooks" required />
+            </div>
+            <div class="form-field">
+              <label for="occasionType">Occasion / Order Type</label>
+              <select id="occasionType" name="occasionType">
+                <option value="Wedding / Groom's Cake">Wedding / Groom’s Cake</option>
+                <option value="Birthday Cake">Birthday Cake</option>
+                <option value="Gender Reveal Cake">Gender Reveal Cake</option>
+                <option value="Cupcake Cake / Catering Box">Cupcake Cake / Catering Box</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="eventDate">Event or Pickup Date</label>
+              <input type="date" id="eventDate" name="eventDate" />
+            </div>
+            <div class="form-field">
+              <label for="orderNotes">Servings, Flavors &amp; Design Notes</label>
+              <textarea
+                id="orderNotes"
+                name="orderNotes"
+                rows="4"
+                placeholder="Tell us your approximate servings, cake flavors, and colors..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Prepare Cake Inquiry Email</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>The Hungry Heifer Bakery</h3>
+          <p style="margin: 0; font-size: 0.9rem;">
+            Custom wedding &amp; birthday cakes, daily breakfast, cupcakes, coffee, and Frappuccinos in Downtown Cushing, OK.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="cakes.html">Custom Cakes Gallery</a></li>
+            <li><a href="contact.html">Visit &amp; Order</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours &amp; Location</h4>
+          <ul>
+            <li>101 E Broadway St, Cushing, OK 74023</li>
+            <li>Mon–Fri: 6:00 AM – 6:00 PM</li>
+            <li>Sat: 8:00 AM – 6:00 PM · Sun: Closed</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="tel:9182239163">(918) 223-9163</a></li>
+            <li><a href="mailto:thehungryheiferbakery@gmail.com">thehungryheiferbakery@gmail.com</a></li>
+            <li><a href="https://www.facebook.com/TheHungryHeiferBakery" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/thehungryheiferbakery/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 The Hungry Heifer Bakery · Cushing, Oklahoma</span>
+        <a href="seo-audit.html" style="color: var(--accent-butter);">View Website &amp; Local SEO Proposal →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
